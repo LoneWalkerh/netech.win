@@ -381,9 +381,63 @@ code {
 }
 
 .hero-meta {
-  margin: 0 0 48px;
+  margin: 0 0 18px;
   font-size: 13px;
   color: var(--text-muted);
+}
+
+.hero-community-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 42px;
+}
+
+.btn-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 980px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-social:hover {
+  transform: translateY(-1px);
+}
+
+.btn-social-lg {
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+.btn-github {
+  background: var(--glass-strong);
+  color: var(--text);
+}
+
+.btn-github:hover {
+  border-color: var(--text-muted);
+}
+
+.btn-discord {
+  background: rgba(88, 101, 242, 0.92);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-discord:hover {
+  background: #5865f2;
 }
 
 .inline-link {
@@ -1019,6 +1073,47 @@ kbd {
 .dl-full {
   width: 100%;
   margin-top: auto;
+}
+
+.terminal-install-card {
+  background: var(--card);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-radius: 20px;
+  padding: 20px 24px;
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--shadow-glass);
+  margin-bottom: 16px;
+}
+
+.terminal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.terminal-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.terminal-code {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.terminal-code code {
+  background: none;
+  padding: 0;
 }
 
 .build-source-bar {

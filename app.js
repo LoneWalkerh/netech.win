@@ -345,4 +345,19 @@
       copyFeedback.textContent = `Run: ${cmd}`;
     }
   });
+
+  const copyPsBtn = document.getElementById("copy-ps-install");
+  const psCmdEl = document.getElementById("ps-install-cmd");
+  const psFeedback = document.getElementById("ps-copy-feedback");
+  if (copyPsBtn && psCmdEl) {
+    copyPsBtn.addEventListener("click", async () => {
+      const cmd = psCmdEl.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(cmd);
+        psFeedback.textContent = "Copied PowerShell install command to clipboard.";
+      } catch (_) {
+        psFeedback.textContent = "Select and copy the command above.";
+      }
+    });
+  }
 })();
