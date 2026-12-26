@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Everything Else by NE Tech — Open-source, ultra-fast Windows desktop file search coded in Rust. Available as Windows Installer (.exe) and Portable.">
+  <meta name="author" content="NE Tech">
+  <title>Everything Else — Open-Source Windows File Search by NE Tech</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Everything Else Home">
+        <img src="favicon.svg" alt="" width="20" height="20" class="brand-icon">
+        <span class="brand-name">Everything Else</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#performance">Performance</a>
+        <a href="#syntax">Query Syntax</a>
+        <a href="#opensource">Open Source</a>
+        <a href="https://discord.gg/2R55b3Xr7B" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="nav-pill-btn" aria-label="Toggle color theme" title="Toggle Light/Dark mode">
+          <span id="theme-label">Dark</span>
+        </button>
+        <a href="#download" class="nav-cta-pill">Get App</a>
+        <button type="button" id="mobile-menu-btn" class="nav-pill-btn mobile-only" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" hidden aria-label="Mobile navigation">
+      <a href="#overview">Overview</a>
+      <a href="#performance">Performance</a>
+      <a href="#syntax">Query Syntax</a>
+      <a href="#opensource">Open Source</a>
+      <a href="https://discord.gg/2R55b3Xr7B" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-center">
+        <div class="hero-kicker hero-anim" style="--d:0">
+          <img src="favicon.svg" alt="" width="18" height="18">
+          <span>NE Tech</span>
+          <span class="kicker-sep">·</span>
+          <span>Open Source</span>
+          <span class="kicker-sep">·</span>
+          <span>Coded in Rust</span>
+        </div>
+
+        <h1 class="hero-title hero-anim" style="--d:1">
+          Find any file.<br>
+          <span class="title-accent">In milliseconds.</span>
+        </h1>
+
+        <p class="hero-sub hero-anim" style="--d:2">
+          <strong>Everything Else</strong> is an open-source, native Windows file-search application built from the ground up in Rust. Zero Electron, zero telemetry, and a ~2.0 MB footprint.
+        </p>
+
+        <div class="hero-cta-row hero-anim" style="--d:3">
+          <a href="https://github.com/LoneWalkerh/Everything-Else/releases/download/v1.0.0/EverythingElseSetup-1.0.0.exe" class="btn-apple-primary">
+            <span>Download Installer (.exe)</span>
+            <span class="btn-sub">Windows x64 · v1.0.0</span>
+          </a>
+          <a href="https://github.com/LoneWalkerh/Everything-Else/releases/download/v1.0.0/EverythingElse-1.0.0-portable.zip" class="btn-apple-secondary">
+            <span>Download Portable (.zip)</span>
+            <span class="btn-sub">Standalone ~2.0 MB</span>
+          </a>
+        </div>
+
+        <p class="hero-meta hero-anim" style="--d:4">
+          Open-source software by <strong>NE Tech</strong> ·
+          <a href="https://github.com/LoneWalkerh/Everything-Else/tree/main" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub Source</a> ·
+          <a href="https://discord.gg/2R55b3Xr7B" target="_blank" rel="noopener noreferrer" class="inline-link">Join Discord</a>
+        </p>
+      </div>
+
+      <!-- Interactive App Showcase -->
+      <div class="container showcase-wrap hero-anim" style="--d:4">
+        <div class="demo-presets" role="group" aria-label="Sample queries">
+          <span class="presets-label">Try a live query:</span>
+          <button type="button" class="preset-chip" data-query="ext:rs">ext:rs</button>
+          <button type="button" class="preset-chip" data-query="size:>10kb">size:&gt;10kb</button>
+          <button type="button" class="preset-chip" data-query="folder:">folder:</button>
+          <button type="button" class="preset-chip" data-query="Everything !iss">Everything !iss</button>
+          <button type="button" class="preset-chip" data-query="">Clear</button>
+        </div>
+
+        <div class="app-window" id="demo-window" data-app-theme="dark">
+          <div class="app-titlebar">
+            <div class="app-title-left">
+              <img src="favicon.svg" alt="" width="15" height="15">
+              <span id="demo-title">Everything Else</span>
+            </div>
+            <div class="app-win-controls" aria-hidden="true">
+              <span>—</span><span>□</span><span>×</span>
+            </div>
+          </div>
+
+          <div class="app-menubar" aria-hidden="true">
+            <span>File</span><span>Edit</span><span>View</span><span>Search</span><span>Bookmarks</span><span>Tools</span><span>Help</span>
+          </div>
+
+          <div class="app-search-wrap">
+            <label for="demo-search" class="sr-only">Try searching sample files</label>
+            <input id="demo-search" type="text" class="app-search-input" placeholder="Search files and folders... (try ext:rs, size:>10kb, folder:)" autocomplete="off">
+          </div>
+
+          <div class="app-toolbar" role="group" aria-label="Demo quick filters">
+            <button type="button" class="app-pill active" data-filter="all">All</button>
+            <button type="button" class="app-pill" data-filter="folder">Folders</button>
+            <button type="button" class="app-pill" data-filter="doc">Docs</button>
+            <button type="button" class="app-pill" data-filter="media">Media</button>
+            <button type="button" class="app-pill" data-filter="app">Apps</button>
+            <button type="button" class="app-pill app-theme-btn" id="demo-theme-btn">Light</button>
+          </div>
+
+          <div class="app-table-wrap">
+            <table class="app-table">
+              <thead>
+                <tr>
+                  <th class="col-name sortable" data-sort="name">Name ▲</th>
+                  <th class="col-path sortable" data-sort="path">Path</th>
+                  <th class="col-size sortable" data-sort="size">Size</th>
+                  <th class="col-date sortable" data-sort="date">Date Modified</th>
+                </tr>
+              </thead>
+              <tbody id="demo-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="app-statusbar" id="demo-status">
+            NE Tech • 12 results (1 ms)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview Bento -->
+    <section id="overview" class="section surface-alt">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="section-eyebrow">Built Different</p>
+          <h2>Pure Rust. Pure Win32.<br>Nothing in the way.</h2>
+          <p>Inspired by Voidtools Everything, engineered with modern Rust memory safety and native Windows controls.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-tile bento-wide reveal">
+            <div class="bento-stat" data-count="1.11" data-suffix=" ms" data-decimals="2">1.11 ms</div>
+            <h3>Parallel search across 250,000 entries.</h3>
+            <p>Verified with <code>cargo test --release</code>. Keystroke-level cancellation aborts stale searches immediately, while pre-sorted index order skips redundant sorting on Name queries.</p>
+          </article>
+
+          <article class="bento-tile reveal">
+            <div class="bento-stat" data-count="18" data-suffix=" B" data-decimals="0">18 B</div>
+            <h3>Per-file index entry.</h3>
+            <p>Packed 18-byte <code>FileEntry</code> structs paired with contiguous UTF-8 <code>name_arena</code> and <code>dir_arena</code> pools eliminate millions of heap allocations.</p>
+          </article>
+
+          <article class="bento-tile reveal">
+            <div class="bento-stat" data-count="2.0" data-prefix="~" data-suffix=" MB" data-decimals="1">~2.0 MB</div>
+            <h3>Standalone executable.</h3>
+            <p>No Chromium, no Node.js, no WebView2. Direct Win32 <code>SysListView32</code> virtual list rendering with cached shell icons and Light/Dark mode.</p>
+          </article>
+
+          <article class="bento-tile bento-wide reveal">
+            <div class="bento-tag">Real-Time Indexing</div>
+            <h3>NTFS MFT + ReadDirectoryChangesW.</h3>
+            <p>Uses <code>FSCTL_ENUM_USN_DATA</code> when volume access is available, falling back seamlessly to parallel <code>FindFirstFileExW</code>. Live filesystem changes are tracked with 120 ms burst debouncing and persisted to <code>index.bin</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory Layout -->
+    <section id="performance" class="section">
+      <div class="container">
+        <div class="section-header-left reveal">
+          <p class="section-eyebrow">Under the Hood</p>
+          <h2>Designed for cache locality.</h2>
+          <p>Click or hover any segment of the 18-byte <code>FileEntry</code> layout to inspect how Everything Else keeps memory usage low.</p>
+        </div>
+
+        <div class="memory-card reveal">
+          <div class="byte-bar" role="group" aria-label="18-byte FileEntry memory layout">
+            <button type="button" class="byte-seg seg-4 active" data-seg="name_offset: u32 (4 bytes) — Byte offset into contiguous UTF-8 name_arena.">
+              <span class="seg-name">name_offset</span><span class="seg-size">4 bytes</span>
+            </button>
+            <button type="button" class="byte-seg seg-4" data-seg="dir_and_flags: u32 (4 bytes) — Bits 0..29 store dir_id; bit 30 = is_dir; bit 31 = is_deleted.">
+              <span class="seg-name">dir_and_flags</span><span class="seg-size">4 bytes</span>
+            </button>
+            <button type="button" class="byte-seg seg-4" data-seg="size_kb_or_bytes: u32 (4 bytes) — Exact file size in bytes up to 4 GB; u32::MAX delegates to large_sizes.">
+              <span class="seg-name">size</span><span class="seg-size">4 bytes</span>
+            </button>
+            <button type="button" class="byte-seg seg-4" data-seg="modified: u32 (4 bytes) — Unix modification timestamp in seconds (valid through year 2106).">
+              <span class="seg-name">modified</span><span class="seg-size">4 bytes</span>
+            </button>
+            <button type="button" class="byte-seg seg-2" data-seg="name_len: u16 (2 bytes) — UTF-8 byte length of the filename.">
+              <span class="seg-name">len</span><span class="seg-size">2 bytes</span>
+            </button>
+          </div>
+          <p class="byte-detail" id="byte-detail">name_offset: u32 (4 bytes) — Byte offset into contiguous UTF-8 name_arena.</p>
+
+          <div class="arch-specs-row">
+            <div>
+              <strong>Empty-query <code>ResultSet</code></strong>
+              <span><code>AllSequential(len)</code> — 0 bytes allocated when search box is empty</span>
+            </div>
+            <div>
+              <strong>Case-insensitive match</strong>
+              <span>Zero-allocation ASCII byte comparison (<code>contains_ci</code> / <code>cmp_ascii_ci</code>)</span>
+            </div>
+            <div>
+              <strong>Memory trimming</strong>
+              <span><code>SetProcessWorkingSetSizeEx</code> releases unused pages back to Windows</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Query Syntax & Shortcuts -->
+    <section id="syntax" class="section surface-alt">
+      <div class="container">
+        <div class="section-header-left reveal">
+          <p class="section-eyebrow">Power Search</p>
+          <h2>Query syntax &amp; shortcuts.</h2>
+          <p>Click any query example below to copy it.</p>
+        </div>
+
+        <div class="two-col-clean">
+          <div class="clean-panel reveal">
+            <h3>Query Operators</h3>
+            <table class="clean-table syntax-table">
+              <tbody>
+                <tr><td>AND / OR / NOT</td><td><code>report 2026</code> · <code>.png | .jpg</code> · <code>!node_modules</code></td></tr>
+                <tr><td>Exact &amp; Wildcards</td><td><code>"Everything Else"</code> · <code>*.rs</code></td></tr>
+                <tr><td>Extensions</td><td><code>ext:rs;toml;md</code></td></tr>
+                <tr><td>Files / Folders</td><td><code>file:</code> · <code>folder:</code></td></tr>
+                <tr><td>File Size</td><td><code>size:&gt;10mb</code> · <code>size:1kb..5mb</code></td></tr>
+                <tr><td>Date Modified</td><td><code>dm:today</code> · <code>dm:thisweek</code> · <code>dm:&gt;2026-01-01</code></td></tr>
+                <tr><td>Full Path / Regex</td><td><code>path:unity</code> · <code>regex:^ZTest\.cs</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="clean-panel reveal">
+            <h3>Keyboard Shortcuts</h3>
+            <div class="shortcut-list">
+              <div class="sc-row"><span><kbd>Ctrl</kbd> + <kbd>F</kbd></span><span>Focus search bar</span></div>
+              <div class="sc-row"><span><kbd>↓</kbd> / <kbd>Enter</kbd></span><span>Select &amp; open file</span></div>
+              <div class="sc-row"><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span><span>Open containing folder</span></div>
+              <div class="sc-row"><span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd></span><span>Copy full path(s)</span></div>
+              <div class="sc-row"><span><kbd>Alt</kbd> + <kbd>Enter</kbd></span><span>File Properties</span></div>
+              <div class="sc-row"><span><kbd>Ctrl</kbd> + <kbd>D</kbd></span><span>Toggle Light / Dark mode</span></div>
+              <div class="sc-row"><span><kbd>F5</kbd> / <kbd>Ctrl</kbd> + <kbd>F5</kbd></span><span>Refresh / Rebuild index</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source & Community -->
+    <section id="opensource" class="section">
+      <div class="container os-banner reveal">
+        <div>
+          <p class="section-eyebrow">Open Source · Coded in Rust</p>
+          <h2>Transparent by design.</h2>
+          <p>
+            Everything Else is open-source software (MIT License) developed by <strong>NE Tech</strong> and written 100% in Rust. Inspect the source code on GitHub, compile it yourself with Cargo, or join the Discord community for feedback and updates.
+          </p>
+        </div>
+        <div class="os-actions">
+          <a href="https://github.com/LoneWalkerh/Everything-Else/tree/main" target="_blank" rel="noopener noreferrer" class="btn-apple-primary">View Source on GitHub</a>
+          <a href="https://discord.gg/2R55b3Xr7B" target="_blank" rel="noopener noreferrer" class="btn-apple-secondary">Join Discord Server</a>
+          <button type="button" class="btn-apple-ghost" id="copy-build-cmd">Copy <code>cargo build --release</code></button>
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section surface-alt">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="section-eyebrow">Download · v1.0.0</p>
+          <h2>Choose how you want to run it.</h2>
+          <p>Windows 10 &amp; Windows 11 (x64) · Developed by NE Tech · Open Source</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card dl-card-featured reveal">
+            <div class="dl-badge">Recommended</div>
+            <h3>Windows Installer (.exe)</h3>
+            <p class="dl-desc">Standard Windows Setup Wizard via Inno Setup 6. Adds Start Menu entry, optional Desktop shortcut, and Windows Uninstall support.</p>
+            <ul class="dl-specs">
+              <li>File: <code>EverythingElseSetup-1.0.0.exe</code></li>
+              <li>Architecture: Windows x64</li>
+              <li>Publisher: NE Tech</li>
+            </ul>
+            <a href="https://github.com/LoneWalkerh/Everything-Else/releases/download/v1.0.0/EverythingElseSetup-1.0.0.exe" class="btn-apple-primary dl-full">
+              Download Installer (.exe)
+            </a>
+          </article>
+
+          <article class="dl-card reveal">
+            <div class="dl-badge dl-badge-muted">Zero Install</div>
+            <h3>Portable Edition (.zip)</h3>
+            <p class="dl-desc">Standalone executable archive. Extract and run directly from any folder or USB drive with no installation.</p>
+            <ul class="dl-specs">
+              <li>File: <code>EverythingElse-1.0.0-portable.zip</code></li>
+              <li>Binary size: ~2.0 MB</li>
+              <li>Publisher: NE Tech</li>
+            </ul>
+            <a href="https://github.com/LoneWalkerh/Everything-Else/releases/download/v1.0.0/EverythingElse-1.0.0-portable.zip" class="btn-apple-secondary dl-full">
+              Download Portable (.zip)
+            </a>
+          </article>
+        </div>
+
+        <div class="build-source-bar reveal">
+          <span class="build-label">Build from source:</span>
+          <code>git clone https://github.com/LoneWalkerh/Everything-Else.git &amp;&amp; cargo build --release</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="favicon.svg" alt="" width="16" height="16">
+        <span><strong>Everything Else</strong> · Open Source · Coded in Rust · <strong>NE Tech</strong></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/LoneWalkerh/Everything-Else/tree/main" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/LoneWalkerh/Everything-Else/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://discord.gg/2R55b3Xr7B" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
