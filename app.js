@@ -354,14 +354,65 @@
     winget: "winget install NETech.EverythingElse",
     choco: "choco install everything-else"
   };
-  document.querySelectorAll(".term-tab").forEach((tab) => {
+  document.querySelectorAll(".term-tab:not(.modal-tab)").forEach((tab) => {
     tab.addEventListener("click", () => {
-      document.querySelectorAll(".term-tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".term-tab:not(.modal-tab)").forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
       if (psCmdEl) psCmdEl.textContent = termCmds[tab.dataset.term] || termCmds.ps;
       if (psFeedback) psFeedback.textContent = "";
     });
   });
+
+  // Prefer Terminal modal popup
+  const modal = document.getElementById("terminal-modal");
+  const openModalBtn = document.getElementById("open-terminal-modal");
+  const closeModalBtn = document.getElementById("close-terminal-modal");
+  const modalCmdEl = document.getElementById("modal-install-cmd");
+  const modalCopyBtn = document.getElementById("modal-copy-btn");
+  const modalFeedback = document.getElementById("modal-copy-feedback");
+
+  function closeModal() {
+    if (modal) modal.hidden = true;
+  }
+
+  if (openModalBtn && modal) {
+    openModalBtn.addEventListener("click", () => {
+      modal.hidden = false;
+      if (modalFeedback) modalFeedback.textContent = "";
+    });
+  }
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", closeModal);
+  }
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.hidden) closeModal();
+  });
+
+  document.querySelectorAll(".modal-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".modal-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      if (modalCmdEl) modalCmdEl.textContent = termCmds[tab.dataset.term] || termCmds.winget;
+      if (modalFeedback) modalFeedback.textContent = "";
+    });
+  });
+
+  if (modalCopyBtn && modalCmdEl) {
+    modalCopyBtn.addEventListener("click", async () => {
+      const cmd = modalCmdEl.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(cmd);
+        modalFeedback.textContent = "Copied to clipboard.";
+      } catch (_) {
+        modalFeedback.textContent = "Select and copy the command above.";
+      }
+    });
+  }
   if (copyPsBtn && psCmdEl) {
     copyPsBtn.addEventListener("click", async () => {
       const cmd = psCmdEl.textContent.trim();

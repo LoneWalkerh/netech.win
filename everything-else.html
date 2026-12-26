@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -85,6 +85,10 @@
             <span>Download Portable (.zip)</span>
             <span class="btn-sub">Standalone ~2.0 MB</span>
           </a>
+          <button type="button" class="btn-apple-secondary" id="open-terminal-modal">
+            <span>Prefer Terminal?</span>
+            <span class="btn-sub">WinGet · Choco · PowerShell</span>
+          </button>
         </div>
 
         <p class="hero-meta hero-anim" style="--d:4">
@@ -388,6 +392,31 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <div class="modal-backdrop" id="terminal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-glass">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">Install via Terminal</h3>
+          <p class="modal-sub">Choose your preferred Windows package manager or PowerShell.</p>
+        </div>
+        <button type="button" class="modal-close" id="close-terminal-modal" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="terminal-tabs modal-tabs" role="tablist" aria-label="Modal terminal install method">
+        <button type="button" class="term-tab modal-tab active" data-term="winget">WinGet</button>
+        <button type="button" class="term-tab modal-tab" data-term="choco">Chocolatey</button>
+        <button type="button" class="term-tab modal-tab" data-term="ps">PowerShell</button>
+      </div>
+
+      <pre class="terminal-code"><code id="modal-install-cmd">winget install NETech.EverythingElse</code></pre>
+
+      <div class="modal-foot">
+        <span class="copy-feedback" id="modal-copy-feedback" aria-live="polite"></span>
+        <button type="button" class="btn-apple-primary modal-copy-btn" id="modal-copy-btn">Copy Command</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=4"></script>
 </body>
 </html>
