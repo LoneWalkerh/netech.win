@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -355,7 +355,11 @@
 
         <div class="terminal-install-card reveal">
           <div class="terminal-head">
-            <span class="terminal-title">Install via PowerShell (Windows Terminal)</span>
+            <div class="terminal-tabs" role="tablist" aria-label="Terminal install method">
+              <button type="button" class="term-tab active" data-term="ps">PowerShell</button>
+              <button type="button" class="term-tab" data-term="winget">WinGet</button>
+              <button type="button" class="term-tab" data-term="choco">Chocolatey</button>
+            </div>
             <button type="button" class="nav-pill-btn" id="copy-ps-install">Copy Command</button>
           </div>
           <pre class="terminal-code"><code id="ps-install-cmd">$f="$env:TEMP\EverythingElseSetup.exe"; iwr "https://github.com/LoneWalkerh/Everything-Else/releases/download/v1.0.0/EverythingElseSetup-1.0.0.exe" -OutFile $f; Start-Process $f</code></pre>
@@ -384,6 +388,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

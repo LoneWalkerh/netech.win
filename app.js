@@ -349,12 +349,25 @@
   const copyPsBtn = document.getElementById("copy-ps-install");
   const psCmdEl = document.getElementById("ps-install-cmd");
   const psFeedback = document.getElementById("ps-copy-feedback");
+  const termCmds = {
+    ps: '$f="$env:TEMP\\EverythingElseSetup.exe"; iwr "https://github.com/LoneWalkerh/Everything-Else/releases/download/v1.0.0/EverythingElseSetup-1.0.0.exe" -OutFile $f; Start-Process $f',
+    winget: "winget install NETech.EverythingElse",
+    choco: "choco install everything-else"
+  };
+  document.querySelectorAll(".term-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".term-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      if (psCmdEl) psCmdEl.textContent = termCmds[tab.dataset.term] || termCmds.ps;
+      if (psFeedback) psFeedback.textContent = "";
+    });
+  });
   if (copyPsBtn && psCmdEl) {
     copyPsBtn.addEventListener("click", async () => {
       const cmd = psCmdEl.textContent.trim();
       try {
         await navigator.clipboard.writeText(cmd);
-        psFeedback.textContent = "Copied PowerShell install command to clipboard.";
+        psFeedback.textContent = "Copied install command to clipboard.";
       } catch (_) {
         psFeedback.textContent = "Select and copy the command above.";
       }
